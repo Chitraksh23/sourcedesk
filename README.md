@@ -1,10 +1,12 @@
 # SourceDesk
 
+[Open the demo](https://chitraksh23.github.io/sourcedesk/)
+
 SourceDesk is a browser-based knowledge assistant for searching workplace documents with local embeddings, hybrid retrieval, reranking and verifiable citations. Six fictional company documents are included. The demo requires no API key or paid service.
 
 ## Run it
 
-Extract the ZIP. On Windows double-click **Start SourceDesk.cmd** with Python 3.10 or newer installed. On macOS or Linux run `python3 launch.py`. Keep the terminal open. The launcher starts a loopback HTTP server on a free port. For hosting, serve the contents of dist/ at the root of a static site over HTTPS. Serve .mjs files as JavaScript and .wasm as application/wasm. Opening the HTML through file:// will not work.
+Extract the ZIP. On Windows double-click **Start SourceDesk.cmd** with Python 3.10 or newer installed. On macOS or Linux run `python3 launch.py`. Keep the terminal open. The launcher starts a loopback HTTP server on a free port. For hosting, serve the contents of dist/ on a static site over HTTPS. Serve .mjs files as JavaScript and .wasm as application/wasm. Opening the HTML through file:// will not work.
 
 ## Demo
 
@@ -43,3 +45,7 @@ Limit each import to 20 files and 10 MB per file. The text limit is 350,000 char
 ## Dependencies and attribution
 
 Bundled assets include Transformers.js 3.7.6, ONNX Runtime Web, the [quantized MiniLM model](https://huggingface.co/Xenova/all-MiniLM-L6-v2), PDF.js 5.4.624, Mammoth 1.11.0, Papa Parse 5.5.3 and read-excel-file 5.8.8. License files are included alongside the assets. Optional [Qwen2.5-0.5B-Instruct q4](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) weights are downloaded on request.
+
+## Publishing
+
+GitHub Pages serves the bundled files in `dist/`. Push changes to that folder on `main` to redeploy automatically. To deploy again manually, open **Actions**, select **Publish GitHub Pages** and choose **Run workflow**.
