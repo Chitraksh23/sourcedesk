@@ -1,0 +1,1 @@
+{"name":"sourcedesk-rag","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node eval.mjs"},"dependencies":{"@huggingface/transformers":"3.7.6"}}

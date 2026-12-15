@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SourceDesk · Knowledge assistant</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/mammoth.browser.min.js"></script><script defer src="vendor/read-excel-file.min.js"></script><script defer src="vendor/papaparse.min.js"></script></head>
+<body>
+<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#17574b"/><path d="m7 13 11-6 11 6-11 6z" fill="#d7ff96"/><path d="m8 18 10 5 10-5M8 23l10 5 10-5" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg>SourceDesk</div>
+<nav><button data-page="ask" class="active">Ask</button><button data-page="library">Library</button><button data-page="evaluation">Evaluation</button></nav>
+<button id="privacy">On this device</button></header>
+<main>
+<div id="notice" role="status">Preparing your workspace…</div>
+<section id="ask">
+<div class="kicker" id="workspace">DEMO WORKSPACE</div>
+<h1>Ask your documents</h1>
+<p class="intro">Find an answer and check the passage it came from.</p>
+<form id="question">
+<textarea id="query" maxlength="500" rows="2" aria-label="Question" placeholder="What would you like to know?" required></textarea>
+<div class="controls"><select id="scope" aria-label="Search within"></select><label title="Optional local model download"><input type="checkbox" id="ai"> Use Qwen</label><button class="primary" type="submit">Ask question</button></div>
+</form>
+<p id="modelnote" hidden>First use downloads about 800 MB from Hugging Face. Qwen runs on this device. Only exact quotes with valid citations pass the check.</p>
+<div class="line"><span id="stat"></span><button class="link" id="add">＋ Add documents</button></div>
+<div id="response" aria-live="polite"></div>
+<div id="prompts"><h2>Try a question</h2><div class="grid" id="examples"></div></div>
+<div id="recent"></div>
+</section>
+<section id="library" hidden>
+<div class="kicker">SOURCE MANAGEMENT</div><h1>Document library</h1><p class="intro">Import PDF, DOCX, TXT, Markdown, CSV or XLSX files. Text stays in this tab.</p>
+<div id="drop"><strong>Drop documents here</strong><p>10 MB per file · 600 passages total · Text-based PDFs</p><button id="choose" class="primary">Choose files</button></div>
+<div class="line"><h2 id="count"></h2><button class="link" id="restore">Restore demo</button></div>
+<div id="docs"></div><p class="sub">Your first import replaces the fictional demo library. Refresh to clear your session. Only the first worksheet is read.</p>
+</section>
+<section id="evaluation" hidden><div class="kicker">RETRIEVAL QUALITY</div><h1>Test the search</h1>
+<p class="intro">Compare BM25 with hybrid retrieval on 24 labeled questions and 6 unanswerable questions using the fictional library. Your imports are excluded.</p>
+<button class="primary" id="evaluate">Run evaluation</button> <button id="export" hidden>Download results</button>
+<div id="scores"></div>
+<details><summary>How scoring works</summary><p>MiniLM encodes each passage and question into 384 numbers. BM25 measures term relevance. Reciprocal rank fusion combines both rankings. A second pass weighs semantic similarity, query coverage and word order. Results with weak evidence are withheld.</p><p>Top 1 measures exact first-passage matches. Recall at 3 counts expected passages shown among up to three citations. Abstention measures unanswered out-of-scope questions. These test retrieval on a small fixed dataset, not general answer accuracy.</p></details></section>
+<input id="files" type="file" multiple accept=".pdf,.txt,.md,.docx,.xlsx,.csv" hidden>
+</main><dialog id="reader"><form method="dialog"><button>Close</button></form><h2 id="heading"></h2><div id="body"></div></dialog>
+<footer>SourceDesk &nbsp; / &nbsp; Local document search &nbsp; · &nbsp; <button class="link" id="about">How it works</button></footer>
+<script type="module" src="ui.mjs"></script></body></html>
