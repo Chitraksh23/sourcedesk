@@ -18,12 +18,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
+    outputs:
+      bundle: site-${{ github.run_attempt }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -34,6 +33,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+          name: site-${{ github.run_attempt }}
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.bundle }}
